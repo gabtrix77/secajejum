@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Seca Jejum</title>
+<style>
+  :root{--teal:#14b8a6;--teal-dark:#0f766e;--ink:#0b1220;--gray:#52525b;--soft:#94a3b8;--line:#e6ebea;--bg:#f6f8f8;--card:#fff;--red:#dc2626;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f4f7f6;color:#0b1220;}
+  .wrap{max-width:1040px;margin:0 auto;padding:24px 18px 60px;}
+  /* login */
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .card{background:#fff;border:1px solid #e6ebea;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.06);}
+  #login .card{max-width:380px;width:100%;padding:34px 30px;text-align:center;}
+  .brand{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0f766e;margin-bottom:6px;}
+  .brand .f{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#ccfbef;border-radius:12px;font-size:20px;}
+  #login h1{font-size:18px;margin:14px 0 4px;}
+  #login .sub{color:#94a3b8;font-size:13px;margin-bottom:22px;}
+  label{display:block;text-align:left;font-size:12px;font-weight:700;color:#52525b;margin:12px 0 5px;text-transform:uppercase;letter-spacing:.04em;}
+  input{width:100%;padding:13px 14px;border:1.5px solid #e2e8e7;border-radius:11px;font-size:15px;outline:none;}
+  input:focus{border-color:#14b8a6;}
+  .btn{width:100%;margin-top:20px;background:#14b8a6;color:#fff;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;}
+  .btn:hover{background:#0f9e8f;}
+  .err{color:#dc2626;font-size:13px;margin-top:12px;min-height:18px;}
+  /* dashboard */
+  #dash{display:none;}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
+  .top h1{font-size:20px;display:flex;align-items:center;gap:10px;}
+  .top .f{width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:#ccfbef;border-radius:9px;font-size:17px;}
+  .top .actions{display:flex;gap:8px;}
+  .mini{background:#fff;border:1px solid #e6ebea;color:#52525b;font-size:13px;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;}
+  .mini:hover{background:#f4f7f6;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px;}
+  .kpi{background:#fff;border:1px solid #e6ebea;border-radius:14px;padding:16px 18px;}
+  .kpi .n{font-size:28px;font-weight:800;color:#0f766e;}
+  .kpi .l{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;}
+  .sec{background:#fff;border:1px solid #e6ebea;border-radius:16px;padding:20px;margin-bottom:20px;}
+  .sec h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#0f766e;margin-bottom:14px;}
+  .row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #f0f4f3;}
+  .row:last-child{border-bottom:none;}
+  .row .idx{width:34px;height:34px;flex:none;background:#f0fdfa;color:#0f766e;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;}
+  .row .lbl{flex:1;min-width:0;}
+  .row .lbl .t{font-size:14px;font-weight:600;color:#0b1220;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .bar{height:8px;background:#eef2f1;border-radius:5px;overflow:hidden;margin-top:5px;}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#0f766e);border-radius:5px;}
+  .row .stat{flex:none;text-align:right;width:120px;}
+  .row .stat .v{font-weight:800;font-size:15px;}
+  .row .stat .d{font-size:11px;color:#dc2626;font-weight:700;}
+  .row .stat .d.ok{color:#94a3b8;}
+  .clk{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0f4f3;font-size:13px;}
+  .clk .badge{background:#f0fdfa;color:#0f766e;border-radius:6px;padding:1px 7px;font-weight:700;font-size:11px;margin-right:8px;}
+  .clk b{color:#0f766e;}
+  .muted{color:#94a3b8;font-size:13px;}
+  .tag{font-size:11px;color:#94a3b8;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login">
+  <div class="card">
+    <div class="brand"><span class="f">🔥</span> Seca Jejum</div>
+    <h1>Painel de Métricas</h1>
+    <div class="sub">Acesso restrito</div>
+    <form id="loginForm">
+      <label>Usuário</label>
+      <input id="user" autocomplete="username" required>
+      <label>Senha</label>
+      <input id="pass" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Entrar</button>
+      <div class="err" id="err"></div>
+    </form>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dash"><div class="wrap">
+  <div class="top">
+    <h1><span class="f">🔥</span> Métricas do Quiz <span class="tag" id="storageTag"></span></h1>
+    <div class="actions">
+      <button class="mini" id="refresh">↻ Atualizar</button>
+      <button class="mini" id="reset">Zerar dados</button>
+      <button class="mini" id="logout">Sair</button>
+    </div>
+  </div>
+
+  <div class="cards" id="kpis"></div>
+
+  <div class="sec">
+    <h2>Funil — onde as pessoas param</h2>
+    <div id="funnel"></div>
+  </div>
+
+  <div class="sec">
+    <h2>Cliques mais frequentes</h2>
+    <div id="clicks"></div>
+  </div>
+</div></section>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+async function api(path, opts) {
+  const r = await fetch(path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts));
+  return r;
+}
+
+$('#loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('#err').textContent = '';
+  const r = await api('/api/login', { method: 'POST', body: JSON.stringify({ user: $('#user').value, pass: $('#pass').value }) });
+  if (r.ok) { showDash(); load(); }
+  else { const j = await r.json().catch(() => ({})); $('#err').textContent = j.error || 'Falha no login'; }
+});
+
+function showDash() { $('#login').style.display = 'none'; $('#dash').style.display = 'block'; }
+
+$('#logout').addEventListener('click', async () => { await api('/api/logout', { method: 'POST' }); location.reload(); });
+$('#refresh').addEventListener('click', load);
+$('#reset').addEventListener('click', async () => {
+  if (!confirm('Zerar TODOS os dados de métricas? Isso não pode ser desfeito.')) return;
+  await api('/api/stats?reset=1', { method: 'POST' }); load();
+});
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+async function load() {
+  const r = await api('/api/stats');
+  if (r.status === 401) { location.reload(); return; }
+  const d = await r.json();
+  $('#storageTag').textContent = '· ' + d.storage;
+
+  const s = d.summary;
+  $('#kpis').innerHTML = [
+    ['Sessões', s.sessions],
+    ['Completaram o funil', s.completed],
+    ['Taxa de conclusão', s.completionRate + '%'],
+    ['Ofertas de saída exibidas', s.exitShown],
+    ['Cliques na oferta', s.exitClick + ' (' + s.exitRate + '%)'],
+  ].map(([l, n]) => `<div class="kpi"><div class="n">${esc(String(n))}</div><div class="l">${esc(l)}</div></div>`).join('');
+
+  const maxV = d.funnel.reduce((m, f) => Math.max(m, f.views), 0) || 1;
+  $('#funnel').innerHTML = d.funnel.length ? d.funnel.map(f => `
+    <div class="row">
+      <div class="idx">${f.index}</div>
+      <div class="lbl">
+        <div class="t">${esc(f.label)}</div>
+        <div class="bar"><i style="width:${Math.round(f.views / maxV * 100)}%"></i></div>
+      </div>
+      <div class="stat">
+        <div class="v">${f.views}</div>
+        <div class="d ${f.dropFromPrev > 0 ? '' : 'ok'}">${f.dropFromPrev > 0 ? '−' + f.dropFromPrev + '% saíram' : f.pctOfStart + '% do início'}</div>
+      </div>
+    </div>`).join('') : '<div class="muted">Ainda não há dados. Assim que alguém acessar o quiz, as métricas aparecem aqui.</div>';
+
+  $('#clicks').innerHTML = d.clicks.length ? d.clicks.map(c => `
+    <div class="clk"><div><span class="badge">Passo ${c.step}</span>${esc(c.text)}</div><b>${c.count}</b></div>`).join('')
+    : '<div class="muted">Sem cliques registrados ainda.</div>';
+}
+
+// já logado? tenta carregar direto
+(async () => { const r = await api('/api/stats'); if (r.ok) { showDash(); load(); } })();
+</script>
+</body>
+</html>
